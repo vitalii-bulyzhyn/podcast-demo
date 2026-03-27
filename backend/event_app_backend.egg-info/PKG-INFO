@@ -1,0 +1,48 @@
+Metadata-Version: 2.4
+Name: event-app-backend
+Version: 0.1.0
+Summary: FastAPI backend for event app MVP
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: sqlalchemy>=2.0.0
+Requires-Dist: pydantic-settings>=2.0.0
+Requires-Dist: psycopg[binary]>=3.2.0
+Requires-Dist: alembic>=1.13.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: httpx>=0.27.0; extra == "dev"
+Requires-Dist: ruff>=0.6.0; extra == "dev"
+
+# Backend
+
+Minimal FastAPI + PostgreSQL backend for MVP event flows.
+
+## Requirements
+
+- Python 3.12+
+- PostgreSQL
+
+## Run
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .[dev]
+export APP_DATABASE_URL="postgresql+psycopg://postgres:postgres@localhost:5432/event_app"
+uvicorn app.main:app --reload
+```
+
+API docs: <http://127.0.0.1:8000/docs>
+
+## Endpoints
+
+- `GET /api/health`
+- `POST /api/events`
+- `GET /api/events`
+- `POST /api/sessions`
+- `POST /api/rsvps`
+- `POST /api/orders/free`
+- `POST /api/checkins`

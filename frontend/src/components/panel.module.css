@@ -1,0 +1,88 @@
+.panel {
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: var(--card);
+  padding: 1.15rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 45, 146, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.01em;
+}
+
+.stack {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label {
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.input {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.98rem;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button {
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--ink);
+  font-size: 0.98rem;
+  padding: 0.7rem 0.95rem;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--shadow) + 2px) calc(var(--shadow) + 2px) 0 var(--ink);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.error {
+  color: #b42318;
+}
